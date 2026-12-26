@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PocketKharcho — TechWings</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: #07080d;
+            color: #fff;
+            min-height: 100vh;
+            padding: 18px 16px 90px;
+            overflow-x: hidden;
+        }
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.35; z-index: -1;
+        }
+        .orb1 { width: 260px; height: 260px; background: #38bdf8; top: -60px; left: -60px; }
+        .orb2 { width: 240px; height: 240px; background: #a855f7; bottom: -50px; right: -50px; }
+
+        .glass {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 22px;
+        }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 18px;
+        }
+        header h1 {
+            font-size: 1.45rem;
+            background: linear-gradient(90deg, #fff, #38bdf8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .badge {
+            font-size: 0.72rem; padding: 4px 10px; border-radius: 20px;
+            background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3);
+        }
+
+        .summary-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;
+        }
+        .sum-card { padding: 16px; }
+        .sum-card span { font-size: 0.78rem; color: rgba(255,255,255,0.65); }
+        .sum-card h2 { font-size: 1.55rem; margin-top: 6px; color: #4ade80; }
+        .sum-card.month h2 { color: #38bdf8; }
+
+        .form-card { padding: 18px; margin-bottom: 20px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        input, select {
+            width: 100%; padding: 12px; border-radius: 14px;
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+            color: #fff; font-size: 0.95rem; outline: none;
+        }
+        select option { background: #0f111a; color: #fff; }
+        .btn-add {
+            width: 100%; padding: 13px; border: none; border-radius: 14px; margin-top: 6px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #07080d; font-weight: 700; font-size: 1rem; cursor: pointer;
+        }
+
+        .section-title { font-size: 1rem; font-weight: 600; margin-bottom: 12px; color: rgba(255,255,255,0.85); }
+
+        .bar-wrap { padding: 16px; margin-bottom: 20px; }
+        .cat-bar { margin-bottom: 10px; }
+        .cat-bar:last-child { margin-bottom: 0; }
+        .cat-info { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+        .track { height: 7px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+        .fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, #38bdf8, #a855f7); }
+
+        .list { display: flex; flex-direction: column; gap: 10px; }
+        .item {
+            padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .item-left h4 { font-size: 0.98rem; margin-bottom: 3px; }
+        .item-left p { font-size: 0.76rem; color: rgba(255,255,255,0.55); }
+        .item-right { display: flex; align-items: center; gap: 12px; }
+        .amt { font-weight: 700; color: #f87171; font-size: 1.02rem; }
+        .del-btn {
+            background: rgba(248,113,113,0.15); color: #f87171; border: none;
+            width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-weight: bold;
+        }
+        .empty { text-align: center; color: rgba(255,255,255,0.45); padding: 24px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <header>
+        <h1>💸 PocketKharcho</h1>
+        <span class="badge">by TechWings</span>
+    </header>
+
+    <div class="summary-grid">
+        <div class="glass sum-card">
+            <span>Aaj no Kharcho</span>
+            <h2 id="todayTotal">₹0</h2>
+        </div>
+        <div class="glass sum-card month">
+            <span>Aa Mahina no Total</span>
+            <h2 id="monthTotal">₹0</h2>
+        </div>
+    </div>
+
+    <div class="glass form-card">
+        <div class="form-row">
+            <input type="number" id="amount" placeholder="₹ Amount" inputmode="numeric">
+            <select id="category">
+                <option value="🍔 Food">🍔 Food</option>
+                <option value="🚌 Travel">🚌 Travel</option>
+                <option value="🛍️ Shopping">🛍️ Shopping</option>
+                <option value="📱 Bills">📱 Bills</option>
+                <option value="✨ Other">✨ Other</option>
+            </select>
+        </div>
+        <input type="text" id="note" placeholder="Note (e.g. Nasto, Petrol, Pen...)">
+        <button class="btn-add" onclick="addExpense()">+ Add Kharcho</button>
+    </div>
+
+    <div class="section-title">📊 Category Breakdown</div>
+    <div class="glass bar-wrap" id="chartBox"></div>
+
+    <div class="section-title">🧾 Recent Expenses</div>
+    <div class="list" id="expenseList"></div>
+
+    <script>
+        let expenses = JSON.parse(localStorage.getItem('pk_expenses') || '[]');
+
+        function saveAndRender() {
+            localStorage.setItem('pk_expenses', JSON.stringify(expenses));
+            render();
+        }
+
+        function addExpense() {
+            const amt = parseFloat(document.getElementById('amount').value);
+            const cat = document.getElementById('category').value;
+            const note = document.getElementById('note').value.trim() || cat.split(' ')[1];
+            if (!amt || amt <= 0) return alert('Valid amount nakho!');
+
+            const now = new Date();
+            expenses.unshift({
+                id: Date.now(),
+                amount: amt,
+                category: cat,
+                note: note,
+                date: now.toISOString().slice(0, 10),
+                time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+
+            document.getElementById('amount').value = '';
+            document.getElementById('note').value = '';
+            saveAndRender();
+        }
+
+        function deleteExpense(id) {
+            expenses = expenses.filter(e => e.id !== id);
+            saveAndRender();
+        }
+
+        function render() {
+            const today = new Date().toISOString().slice(0, 10);
+            const thisMonth = today.slice(0, 7);
+            let todaySum = 0, monthSum = 0;
+            const catTotals = {};
+
+            expenses.forEach(e => {
+                if (e.date === today) todaySum += e.amount;
+                if (e.date.startsWith(thisMonth)) {
+                    monthSum += e.amount;
+                    catTotals[e.category] = (catTotals[e.category] || 0) + e.amount;
+                }
+            });
+
+            document.getElementById('todayTotal').innerText = '₹' + todaySum.toLocaleString('en-IN');
+            document.getElementById('monthTotal').innerText = '₹' + monthSum.toLocaleString('en-IN');
+
+            const chartBox = document.getElementById('chartBox');
+            const cats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+            if (cats.length === 0) {
+                chartBox.innerHTML = '<div class="empty">Haju koi kharcho add nathi karyo.</div>';
+            } else {
+                chartBox.innerHTML = cats.map(([cat, val]) => {
+                    const pct = Math.round((val / monthSum) * 100);
+                    return `
+                        <div class="cat-bar">
+                            <div class="cat-info"><span>${cat}</span><span>₹${val.toLocaleString('en-IN')} (${pct}%)</span></div>
+                            <div class="track"><div class="fill" style="width:${pct}%"></div></div>
+                        </div>`;
+                }).join('');
+            }
+
+            const list = document.getElementById('expenseList');
+            if (expenses.length === 0) {
+                list.innerHTML = '<div class="glass empty">No expenses yet! Upar thi add karo.</div>';
+            } else {
+                list.innerHTML = expenses.map(e => `
+                    <div class="glass item">
+                        <div class="item-left">
+                            <h4>${e.note}</h4>
+                            <p>${e.category} • ${e.date} ${e.time}</p>
+                        </div>
+                        <div class="item-right">
+                            <span class="amt">-₹${e.amount.toLocaleString('en-IN')}</span>
+                            <button class="del-btn" onclick="deleteExpense(${e.id})">✕</button>
+                        </div>
+                    </div>`).join('');
+            }
+        }
+
+        render();
+    </script>
+</body>
+</html>
