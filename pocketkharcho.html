@@ -3,136 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PocketKharcho — TechWings</title>
+    <title>PocketKharcho Mobile — TechWings</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
         body {
-            background: #07080d;
-            color: #fff;
+            background: #fff8f3;
+            color: #1f2937;
             min-height: 100vh;
-            padding: 18px 16px 90px;
-            overflow-x: hidden;
-        }
-        .orb {
-            position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.35; z-index: -1;
-        }
-        .orb1 { width: 260px; height: 260px; background: #38bdf8; top: -60px; left: -60px; }
-        .orb2 { width: 240px; height: 240px; background: #a855f7; bottom: -50px; right: -50px; }
-
-        .glass {
-            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255,255,255,0.14);
-            border-radius: 22px;
+            padding-bottom: 40px;
         }
 
-        header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 18px;
+        /* Orange Top App Header */
+        .app-header {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: #ffffff;
+            padding: 22px 18px 42px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            box-shadow: 0 10px 25px rgba(234, 88, 12, 0.25);
         }
-        header h1 {
-            font-size: 1.45rem;
-            background: linear-gradient(90deg, #fff, #38bdf8);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
         }
-        .badge {
-            font-size: 0.72rem; padding: 4px 10px; border-radius: 20px;
-            background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3);
+        .header-top h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.3px; }
+        .brand-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
         }
 
-        .summary-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;
+        /* Summary Cards */
+        .summary-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: -26px 16px 18px;
         }
-        .sum-card { padding: 16px; }
-        .sum-card span { font-size: 0.78rem; color: rgba(255,255,255,0.65); }
-        .sum-card h2 { font-size: 1.55rem; margin-top: 6px; color: #4ade80; }
-        .sum-card.month h2 { color: #38bdf8; }
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 16px;
+            border: 1px solid #fed7aa;
+            box-shadow: 0 8px 20px rgba(249, 115, 22, 0.08);
+        }
+        .sum-card span { font-size: 0.76rem; color: #6b7280; font-weight: 600; }
+        .sum-card h2 { font-size: 1.45rem; color: #ea580c; margin-top: 4px; font-weight: 800; }
 
-        .form-card { padding: 18px; margin-bottom: 20px; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .container { padding: 0 16px; }
+
+        /* Add Form */
+        .form-card { margin-bottom: 18px; }
+        .form-title { font-size: 0.95rem; font-weight: 700; color: #c2410c; margin-bottom: 12px; }
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
         input, select {
-            width: 100%; padding: 12px; border-radius: 14px;
-            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
-            color: #fff; font-size: 0.95rem; outline: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 14px;
+            border: 1.5px solid #fed7aa;
+            background: #fffaf5;
+            color: #1f2937;
+            font-size: 0.95rem;
+            outline: none;
         }
-        select option { background: #0f111a; color: #fff; }
+        input:focus, select:focus { border-color: #f97316; background: #ffffff; }
         .btn-add {
-            width: 100%; padding: 13px; border: none; border-radius: 14px; margin-top: 6px;
-            background: linear-gradient(135deg, #38bdf8, #818cf8);
-            color: #07080d; font-weight: 700; font-size: 1rem; cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            padding: 13px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3);
+        }
+        .btn-add:active { transform: scale(0.98); }
+
+        .sec-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 18px 0 10px;
+        }
+        .sec-head h3 { font-size: 0.98rem; font-weight: 700; color: #1f2937; }
+        .clear-link {
+            font-size: 0.78rem; color: #ea580c; background: none; border: none; font-weight: 600; cursor: pointer;
         }
 
-        .section-title { font-size: 1rem; font-weight: 600; margin-bottom: 12px; color: rgba(255,255,255,0.85); }
-
-        .bar-wrap { padding: 16px; margin-bottom: 20px; }
-        .cat-bar { margin-bottom: 10px; }
+        /* Category Progress Bars */
+        .cat-bar { margin-bottom: 12px; }
         .cat-bar:last-child { margin-bottom: 0; }
-        .cat-info { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
-        .track { height: 7px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
-        .fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, #38bdf8, #a855f7); }
+        .cat-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
+        .track { height: 8px; background: #ffedd5; border-radius: 10px; overflow: hidden; }
+        .fill { height: 100%; background: linear-gradient(90deg, #fb923c, #ea580c); border-radius: 10px; }
 
-        .list { display: flex; flex-direction: column; gap: 10px; }
-        .item {
-            padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+        /* Expense List */
+        .tx-list { display: flex; flex-direction: column; gap: 10px; }
+        .tx-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
         }
-        .item-left h4 { font-size: 0.98rem; margin-bottom: 3px; }
-        .item-left p { font-size: 0.76rem; color: rgba(255,255,255,0.55); }
-        .item-right { display: flex; align-items: center; gap: 12px; }
-        .amt { font-weight: 700; color: #f87171; font-size: 1.02rem; }
+        .tx-left h4 { font-size: 0.96rem; font-weight: 700; color: #1f2937; }
+        .tx-left p { font-size: 0.76rem; color: #6b7280; margin-top: 2px; }
+        .tx-right { display: flex; align-items: center; gap: 10px; }
+        .tx-amt { font-weight: 800; color: #ea580c; font-size: 1rem; }
         .del-btn {
-            background: rgba(248,113,113,0.15); color: #f87171; border: none;
-            width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-weight: bold;
+            width: 28px; height: 28px; border-radius: 8px; border: none;
+            background: #ffedd5; color: #c2410c; font-weight: 700; cursor: pointer;
         }
-        .empty { text-align: center; color: rgba(255,255,255,0.45); padding: 24px; font-size: 0.9rem; }
+        .empty { text-align: center; color: #9ca3af; font-size: 0.88rem; padding: 18px 0; }
     </style>
 </head>
 <body>
-    <div class="orb orb1"></div>
-    <div class="orb orb2"></div>
 
-    <header>
-        <h1>💸 PocketKharcho</h1>
-        <span class="badge">by TechWings</span>
-    </header>
+    <div class="app-header">
+        <div class="header-top">
+            <h1>💸 PocketKharcho</h1>
+            <span class="brand-tag">TechWings Mobile</span>
+        </div>
+        <p style="font-size:0.84rem; opacity:0.9;">Daily Smart Expense Tracker</p>
+    </div>
 
-    <div class="summary-grid">
-        <div class="glass sum-card">
+    <div class="summary-row">
+        <div class="card sum-card">
             <span>Aaj no Kharcho</span>
             <h2 id="todayTotal">₹0</h2>
         </div>
-        <div class="glass sum-card month">
+        <div class="card sum-card">
             <span>Aa Mahina no Total</span>
             <h2 id="monthTotal">₹0</h2>
         </div>
     </div>
 
-    <div class="glass form-card">
-        <div class="form-row">
-            <input type="number" id="amount" placeholder="₹ Amount" inputmode="numeric">
-            <select id="category">
-                <option value="🍔 Food">🍔 Food</option>
-                <option value="🚌 Travel">🚌 Travel</option>
-                <option value="🛍️ Shopping">🛍️ Shopping</option>
-                <option value="📱 Bills">📱 Bills</option>
-                <option value="✨ Other">✨ Other</option>
-            </select>
+    <div class="container">
+        <div class="card form-card">
+            <div class="form-title">+ Navo Kharcho Add Karo</div>
+            <div class="input-grid">
+                <input type="number" id="amount" placeholder="₹ Amount" inputmode="numeric">
+                <select id="category">
+                    <option value="🍔 Food">🍔 Food</option>
+                    <option value="🚌 Travel">🚌 Travel</option>
+                    <option value="🛍️ Shopping">🛍️ Shopping</option>
+                    <option value="📱 Bills">📱 Bills</option>
+                    <option value="✨ Other">✨ Other</option>
+                </select>
+            </div>
+            <input type="text" id="note" placeholder="Note (e.g. Nasto, Petrol, Recharge)">
+            <button class="btn-add" onclick="addExpense()">Save Kharcho</button>
         </div>
-        <input type="text" id="note" placeholder="Note (e.g. Nasto, Petrol, Pen...)">
-        <button class="btn-add" onclick="addExpense()">+ Add Kharcho</button>
+
+        <div class="sec-head">
+            <h3>📊 Category Breakdown</h3>
+        </div>
+        <div class="card" id="chartBox"></div>
+
+        <div class="sec-head">
+            <h3>🧾 Recent Expenses</h3>
+            <button class="clear-link" onclick="clearAll()">Clear All</button>
+        </div>
+        <div class="tx-list" id="txList"></div>
     </div>
 
-    <div class="section-title">📊 Category Breakdown</div>
-    <div class="glass bar-wrap" id="chartBox"></div>
-
-    <div class="section-title">🧾 Recent Expenses</div>
-    <div class="list" id="expenseList"></div>
-
     <script>
-        let expenses = JSON.parse(localStorage.getItem('pk_expenses') || '[]');
+        const STORAGE_KEY = 'pocketkharcho_mobile_data_v1';
+        let expenses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 
-        function saveAndRender() {
-            localStorage.setItem('pk_expenses', JSON.stringify(expenses));
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
             render();
         }
 
@@ -140,7 +186,7 @@
             const amt = parseFloat(document.getElementById('amount').value);
             const cat = document.getElementById('category').value;
             const note = document.getElementById('note').value.trim() || cat.split(' ')[1];
-            if (!amt || amt <= 0) return alert('Valid amount nakho!');
+            if (!amt || amt <= 0) return alert('Kripya sachi amount nakho!');
 
             const now = new Date();
             expenses.unshift({
@@ -154,23 +200,31 @@
 
             document.getElementById('amount').value = '';
             document.getElementById('note').value = '';
-            saveAndRender();
+            saveData();
         }
 
-        function deleteExpense(id) {
+        function deleteItem(id) {
             expenses = expenses.filter(e => e.id !== id);
-            saveAndRender();
+            saveData();
+        }
+
+        function clearAll() {
+            if (expenses.length === 0) return;
+            if (confirm('Badho kharcho delete karvo che?')) {
+                expenses = [];
+                saveData();
+            }
         }
 
         function render() {
             const today = new Date().toISOString().slice(0, 10);
-            const thisMonth = today.slice(0, 7);
+            const month = today.slice(0, 7);
             let todaySum = 0, monthSum = 0;
             const catTotals = {};
 
             expenses.forEach(e => {
                 if (e.date === today) todaySum += e.amount;
-                if (e.date.startsWith(thisMonth)) {
+                if (e.date.startsWith(month)) {
                     monthSum += e.amount;
                     catTotals[e.category] = (catTotals[e.category] || 0) + e.amount;
                 }
@@ -181,35 +235,31 @@
 
             const chartBox = document.getElementById('chartBox');
             const cats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
-            if (cats.length === 0) {
-                chartBox.innerHTML = '<div class="empty">Haju koi kharcho add nathi karyo.</div>';
-            } else {
-                chartBox.innerHTML = cats.map(([cat, val]) => {
+            chartBox.innerHTML = cats.length === 0
+                ? '<div class="empty">Haju koi kharcho add nathi karyo.</div>'
+                : cats.map(([cat, val]) => {
                     const pct = Math.round((val / monthSum) * 100);
                     return `
                         <div class="cat-bar">
-                            <div class="cat-info"><span>${cat}</span><span>₹${val.toLocaleString('en-IN')} (${pct}%)</span></div>
+                            <div class="cat-meta"><span>${cat}</span><span>₹${val.toLocaleString('en-IN')} (${pct}%)</span></div>
                             <div class="track"><div class="fill" style="width:${pct}%"></div></div>
                         </div>`;
                 }).join('');
-            }
 
-            const list = document.getElementById('expenseList');
-            if (expenses.length === 0) {
-                list.innerHTML = '<div class="glass empty">No expenses yet! Upar thi add karo.</div>';
-            } else {
-                list.innerHTML = expenses.map(e => `
-                    <div class="glass item">
-                        <div class="item-left">
+            const txList = document.getElementById('txList');
+            txList.innerHTML = expenses.length === 0
+                ? '<div class="card empty">Koi entry nathi. Upar thi add karo!</div>'
+                : expenses.map(e => `
+                    <div class="card tx-item">
+                        <div class="tx-left">
                             <h4>${e.note}</h4>
                             <p>${e.category} • ${e.date} ${e.time}</p>
                         </div>
-                        <div class="item-right">
-                            <span class="amt">-₹${e.amount.toLocaleString('en-IN')}</span>
-                            <button class="del-btn" onclick="deleteExpense(${e.id})">✕</button>
+                        <div class="tx-right">
+                            <span class="tx-amt">-₹${e.amount.toLocaleString('en-IN')}</span>
+                            <button class="del-btn" onclick="deleteItem(${e.id})">✕</button>
                         </div>
                     </div>`).join('');
-            }
         }
 
         render();
