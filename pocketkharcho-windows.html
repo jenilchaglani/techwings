@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PocketKharcho Desktop — TechWings</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body {
+            background: #fff8f3;
+            color: #1f2937;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+        }
+
+        /* Left Sidebar */
+        .sidebar {
+            background: #ffffff;
+            border-right: 1px solid #fed7aa;
+            padding: 26px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .logo-icon {
+            width: 40px; height: 40px; border-radius: 12px;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: #fff; font-size: 1.3rem;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 6px 14px rgba(234, 88, 12, 0.3);
+        }
+        .logo-box h1 { font-size: 1.25rem; font-weight: 800; color: #ea580c; }
+        .logo-box small { display: block; font-size: 0.72rem; color: #6b7280; }
+
+        .filter-label { font-size: 0.78rem; font-weight: 700; color: #6b7280; text-transform: uppercase; margin-bottom: 10px; }
+        .cat-filter { display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px; }
+        .filter-btn {
+            text-align: left; padding: 10px 14px; border-radius: 12px; border: none;
+            background: transparent; color: #374151; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn:hover { background: #fff7ed; color: #ea580c; }
+        .filter-btn.active { background: #ffedd5; color: #c2410c; }
+
+        .side-actions { display: flex; flex-direction: column; gap: 10px; }
+        .btn-outline {
+            padding: 10px; border-radius: 12px; border: 1.5px solid #fdba74;
+            background: #ffffff; color: #ea580c; font-weight: 700; cursor: pointer;
+        }
+        .btn-outline:hover { background: #fff7ed; }
+
+        /* Main Content */
+        .main { padding: 28px 34px; overflow-y: auto; }
+        .top-bar {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
+        }
+        .top-bar h2 { font-size: 1.6rem; font-weight: 800; }
+        .search-box {
+            padding: 10px 16px; width: 260px; border-radius: 12px;
+            border: 1.5px solid #fed7aa; background: #ffffff; outline: none; font-size: 0.9rem;
+        }
+        .search-box:focus { border-color: #f97316; }
+
+        /* KPI Row */
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 24px; }
+        .card {
+            background: #ffffff; border-radius: 20px; padding: 20px;
+            border: 1px solid #fed7aa; box-shadow: 0 8px 24px rgba(249, 115, 22, 0.06);
+        }
+        .kpi-card span { font-size: 0.82rem; color: #6b7280; font-weight: 600; }
+        .kpi-card h3 { font-size: 1.8rem; color: #ea580c; margin-top: 6px; font-weight: 800; }
+        .kpi-card.highlight {
+            background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff; border: none;
+        }
+        .kpi-card.highlight span { color: rgba(255,255,255,0.85); }
+        .kpi-card.highlight h3 { color: #ffffff; }
+
+        /* Add Expense Horizontal Bar */
+        .add-bar {
+            display: grid; grid-template-columns: 150px 180px 1fr 160px; gap: 12px;
+            margin-bottom: 24px; align-items: center;
+        }
+        .add-bar input, .add-bar select {
+            padding: 12px 14px; border-radius: 12px; border: 1.5px solid #fed7aa;
+            background: #fffaf5; font-size: 0.94rem; outline: none;
+        }
+        .add-bar input:focus, .add-bar select:focus { border-color: #f97316; background: #fff; }
+        .btn-primary {
+            padding: 12px 18px; border: none; border-radius: 12px;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: #ffffff; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
+        }
+
+        /* Lower 2-Column Layout */
+        .content-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+        .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 16px; color: #1f2937; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; font-size: 0.78rem; color: #6b7280; padding-bottom: 10px; border-bottom: 1px solid #ffedd5; }
+        td { padding: 12px 6px; border-bottom: 1px solid #fff7ed; font-size: 0.92rem; }
+        .amt-cell { font-weight: 800; color: #ea580c; }
+        .del-btn {
+            background: #ffedd5; color: #c2410c; border: none; padding: 5px 10px;
+            border-radius: 8px; cursor: pointer; font-weight: 700;
+        }
+
+        .cat-bar { margin-bottom: 14px; }
+        .cat-meta { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+        .track { height: 9px; background: #ffedd5; border-radius: 10px; overflow: hidden; }
+        .fill { height: 100%; background: linear-gradient(90deg, #fb923c, #ea580c); border-radius: 10px; }
+        .empty { text-align: center; color: #9ca3af; padding: 24px 0; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="logo-box">
+                <div class="logo-icon">💸</div>
+                <div>
+                    <h1>PocketKharcho</h1>
+                    <small>Windows Edition • TechWings</small>
+                </div>
+            </div>
+
+            <div class="filter-label">Filter by Category</div>
+            <div class="cat-filter" id="filterGroup">
+                <button class="filter-btn active" onclick="setFilter('ALL', this)">📋 All Expenses</button>
+                <button class="filter-btn" onclick="setFilter('🍔 Food', this)">🍔 Food</button>
+                <button class="filter-btn" onclick="setFilter('🚌 Travel', this)">🚌 Travel</button>
+                <button class="filter-btn" onclick="setFilter('🛍️ Shopping', this)">🛍️ Shopping</button>
+                <button class="filter-btn" onclick="setFilter('📱 Bills', this)">📱 Bills</button>
+                <button class="filter-btn" onclick="setFilter('✨ Other', this)">✨ Other</button>
+            </div>
+        </div>
+
+        <div class="side-actions">
+            <button class="btn-outline" onclick="exportCSV()">⬇ Export Excel (.csv)</button>
+            <button class="btn-outline" style="color:#dc2626; border-color:#fecaca;" onclick="clearAll()">🗑 Clear All Data</button>
+        </div>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="main">
+        <div class="top-bar">
+            <h2>Dashboard Overview</h2>
+            <input type="text" class="search-box" id="searchInput" placeholder="🔍 Search note or date..." oninput="render()">
+        </div>
+
+        <div class="kpi-grid">
+            <div class="card kpi-card highlight">
+                <span>Aaj no Kharcho (Today)</span>
+                <h3 id="todayTotal">₹0</h3>
+            </div>
+            <div class="card kpi-card">
+                <span>Aa Mahina no Total (This Month)</span>
+                <h3 id="monthTotal">₹0</h3>
+            </div>
+            <div class="card kpi-card">
+                <span>Total Entries Saved</span>
+                <h3 id="entryCount">0</h3>
+            </div>
+        </div>
+
+        <div class="card add-bar">
+            <input type="number" id="amount" placeholder="₹ Amount">
+            <select id="category">
+                <option value="🍔 Food">🍔 Food</option>
+                <option value="🚌 Travel">🚌 Travel</option>
+                <option value="🛍️ Shopping">🛍️ Shopping</option>
+                <option value="📱 Bills">📱 Bills</option>
+                <option value="✨ Other">✨ Other</option>
+            </select>
+            <input type="text" id="note" placeholder="Write note (Press Enter to save)..." onkeydown="if(event.key==='Enter') addExpense()">
+            <button class="btn-primary" onclick="addExpense()">+ Add Kharcho</button>
+        </div>
+
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-title">🧾 Recent Transactions</div>
+                <div id="tableWrap"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📊 Monthly Category Split</div>
+                <div id="chartBox"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const STORAGE_KEY = 'pocketkharcho_windows_data_v1';
+        let expenses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        let currentFilter = 'ALL';
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+            render();
+        }
+
+        function setFilter(cat, btn) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            render();
+        }
+
+        function addExpense() {
+            const amt = parseFloat(document.getElementById('amount').value);
+            const cat = document.getElementById('category').value;
+            const note = document.getElementById('note').value.trim() || cat.split(' ')[1];
+            if (!amt || amt <= 0) return alert('Valid amount nakho!');
+
+            const now = new Date();
+            expenses.unshift({
+                id: Date.now(),
+                amount: amt,
+                category: cat,
+                note: note,
+                date: now.toISOString().slice(0, 10),
+                time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+
+            document.getElementById('amount').value = '';
+            document.getElementById('note').value = '';
+            document.getElementById('amount').focus();
+            saveData();
+        }
+
+        function deleteItem(id) {
+            expenses = expenses.filter(e => e.id !== id);
+            saveData();
+        }
+
+        function clearAll() {
+            if (expenses.length === 0) return;
+            if (confirm('Badho saved data delete karvo che?')) {
+                expenses = [];
+                saveData();
+            }
+        }
+
+        function exportCSV() {
+            if (expenses.length === 0) return alert('Export karva mate koi data nathi!');
+            let csv = 'Date,Time,Category,Note,Amount\n';
+            expenses.forEach(e => {
+                csv += `${e.date},${e.time},"${e.category}","${e.note.replace(/"/g, '""')}",${e.amount}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'PocketKharcho_Report.csv';
+            a.click();
+        }
+
+        function render() {
+            const today = new Date().toISOString().slice(0, 10);
+            const month = today.slice(0, 7);
+            const q = document.getElementById('searchInput').value.toLowerCase();
+
+            let todaySum = 0, monthSum = 0;
+            const catTotals = {};
+
+            expenses.forEach(e => {
+                if (e.date === today) todaySum += e.amount;
+                if (e.date.startsWith(month)) {
+                    monthSum += e.amount;
+                    catTotals[e.category] = (catTotals[e.category] || 0) + e.amount;
+                }
+            });
+
+            document.getElementById('todayTotal').innerText = '₹' + todaySum.toLocaleString('en-IN');
+            document.getElementById('monthTotal').innerText = '₹' + monthSum.toLocaleString('en-IN');
+            document.getElementById('entryCount').innerText = expenses.length;
+
+            // Chart
+            const chartBox = document.getElementById('chartBox');
+            const cats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+            chartBox.innerHTML = cats.length === 0
+                ? '<div class="empty">No data for this month yet.</div>'
+                : cats.map(([cat, val]) => {
+                    const pct = Math.round((val / monthSum) * 100);
+                    return `
+                        <div class="cat-bar">
+                            <div class="cat-meta"><span>${cat}</span><span>₹${val.toLocaleString('en-IN')} (${pct}%)</span></div>
+                            <div class="track"><div class="fill" style="width:${pct}%"></div></div>
+                        </div>`;
+                }).join('');
+
+            // Filtered Table
+            const filtered = expenses.filter(e => {
+                const matchCat = currentFilter === 'ALL' || e.category === currentFilter;
+                const matchSearch = e.note.toLowerCase().includes(q) || e.date.includes(q) || e.category.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            const tableWrap = document.getElementById('tableWrap');
+            if (filtered.length === 0) {
+                tableWrap.innerHTML = '<div class="empty">Koi transaction malyu nathi.</div>';
+            } else {
+                tableWrap.innerHTML = `
+                    <table>
+                        <thead>
+                            <tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th>Action</th></tr>
+                        </thead>
+                        <tbody>
+                            ${filtered.map(e => `
+                                <tr>
+                                    <td>${e.date}<br><small style="color:#9ca3af;">${e.time}</small></td>
+                                    <td>${e.category}</td>
+                                    <td><strong>${e.note}</strong></td>
+                                    <td class="amt-cell">-₹${e.amount.toLocaleString('en-IN')}</td>
+                                    <td><button class="del-btn" onclick="deleteItem(${e.id})">✕</button></td>
+                                </tr>`).join('')}
+                        </tbody>
+                    </table>`;
+            }
+        }
+
+        render();
+    </script>
+</body>
+</html>
